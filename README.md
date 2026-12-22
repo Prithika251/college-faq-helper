@@ -68,3 +68,18 @@ Result: PASS
 
 Note:
 No real AI API call was made.
+
+## Day 11 – Code Review Checklist
+
+1. Did it change only what I asked?
+2. Do I understand every line?
+3. Is any secret or personal data included?
+4. Is a new package really needed?
+5. Does the code run and pass tests?
+
+### Agent Demo
+
+- Tested the study planner agent.
+- Tested YES approval.
+- Tested NO approval.
+- Human approval is required before saving.
