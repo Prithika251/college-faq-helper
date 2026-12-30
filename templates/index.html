@@ -10,25 +10,31 @@
 <main>
   <h1>College FAQ Helper</h1>
   <p>Ask about the library, exams, attendance, bus pass, hostel or certificates.</p>
+
   <form method="post">
     <label for="question">Your question</label>
     <input id="question" name="question" value="{{ question }}" autofocus>
     <button type="submit">Ask</button>
   </form>
-  {% if result %}
-  <section class="reply {{ result.mode }}">
+
+  {% if result and not result.ok %}
+  <section class="reply error">
     <p>{{ result.answer }}</p>
-    {% if result.source %}
-    <p class="source">Source: FAQ section "{{ result.source }}"</p>
-    {% endif %}
-    {% if result.mode == "ai" %}
-    <p class="note">Written by AI from the FAQ. Check important details.</p>
-    {% endif %}
-    {% if result.mode == "faq" %}
-    <p class="note">This is the FAQ text itself. AI was not used.</p>
-    {% endif %}
   </section>
   {% endif %}
+
+  <h2>Chat History</h2>
+
+  {% for item in history %}
+  <section class="reply">
+    <p><strong>You:</strong> {{ item.question }}</p>
+    <p><strong>Answer:</strong> {{ item.answer }}</p>
+    {% if item.source %}
+    <p class="source">Source: FAQ section "{{ item.source }}"</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+
 </main>
 </body>
 </html>
